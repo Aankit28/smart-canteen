@@ -11,3 +11,6 @@ __pycache__
 .venv
 .pgdata
 .vercel
+
+.vercel
+.env*
