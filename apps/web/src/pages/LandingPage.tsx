@@ -117,7 +117,7 @@ export function LandingPage() {
         <section>
           <div className="text-center max-w-2xl mx-auto">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-              How CampusBite Eliminates Canteen Crowds
+              How QueueZero Eliminates Canteen Crowds
             </h2>
             <p className="mt-2 text-sm text-slate-600">
               Built for short 15-minute college breaks with real-time WebSocket updates.
@@ -183,7 +183,7 @@ export function LandingPage() {
         </section>
 
         <footer className="border-t border-slate-200 pt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500">
-          <p>CampusBite — Smart Campus Canteen Pre-Order &amp; Token System</p>
+          <p>QueueZero — Smart Campus Canteen Pre-Order &amp; Token System</p>
           <div className="flex items-center gap-4">
             <Link to="/register" className="hover:text-slate-900">
               Create Student Account

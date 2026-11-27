@@ -53,7 +53,7 @@ export function LoginPage() {
       <div className="mx-auto max-w-md py-6">
         <Card className="p-6 sm:p-8">
           <div className="text-center mb-6">
-            <h1 className="text-2xl font-extrabold text-slate-900">Sign in to CampusBite</h1>
+            <h1 className="text-2xl font-extrabold text-slate-900">Sign in to QueueZero</h1>
             <p className="mt-1 text-sm text-slate-500">
               Access your student orders or staff kitchen console
             </p>

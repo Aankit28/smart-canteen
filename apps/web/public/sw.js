@@ -1,4 +1,4 @@
-const CACHE_NAME = 'campusbite-static-v1';
+const CACHE_NAME = 'queuezero-static-v1';
 const OFFLINE_ASSETS = ['/', '/index.html', '/manifest.webmanifest', '/icons/icon.svg'];
 
 self.addEventListener('install', (event) => {

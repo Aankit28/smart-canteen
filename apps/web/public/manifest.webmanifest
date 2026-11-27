@@ -1,6 +1,6 @@
 {
-  "name": "CampusBite — Smart Campus Canteen",
-  "short_name": "CampusBite",
+  "name": "QueueZero — Smart Campus Canteen",
+  "short_name": "QueueZero",
   "description": "Pre-order campus canteen food, track live kitchen queue, and pick up with QR digital tokens.",
   "start_url": "/",
   "display": "standalone",

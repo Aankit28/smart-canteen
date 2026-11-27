@@ -1,4 +1,4 @@
-# CampusBite — Smart Campus Canteen Pre-Order, Digital Token & Real-Time Queue System
+# QueueZero — Smart Campus Canteen Pre-Order, Digital Token & Real-Time Queue System
 
 A production-style college canteen pre-ordering, digital token, QR verification, live kitchen queue, and analytics platform built with **React + TypeScript + Tailwind + Framer Motion**, **Node.js + Express + Socket.IO**, **PostgreSQL + Prisma**, and an optional **Python FastAPI** demand forecasting sidecar.
 

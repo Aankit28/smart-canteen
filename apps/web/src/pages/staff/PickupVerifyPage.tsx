@@ -365,7 +365,7 @@ export function PickupVerifyPage() {
               </div>
               <div>
                 <p className="text-sm font-bold text-slate-900">
-                  CampusBite Live Menu &amp; Pre-Order
+                  QueueZero Live Menu &amp; Pre-Order
                 </p>
                 <p className="mt-1 text-xs text-slate-500">
                   Students scan this QR code with their phone camera to browse menu items, place an order, and receive a digital token.

@@ -157,7 +157,7 @@ export function NowServingPage() {
       </main>
 
       <footer className="border-t border-slate-800 pt-4 text-center text-xs text-slate-500">
-        CampusBite Digital Queue Display • Keep your QR token ready at pickup
+        QueueZero Digital Queue Display • Keep your QR token ready at pickup
       </footer>
     </div>
   );

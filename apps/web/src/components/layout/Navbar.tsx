@@ -34,7 +34,7 @@ export function Navbar({ unreadCount = 0 }: { unreadCount?: number }) {
             </span>
             <div>
               <span className="text-base font-extrabold tracking-tight text-slate-900">
-                CampusBite
+                QueueZero
               </span>
               <span className="hidden sm:block text-[10px] font-medium text-slate-500 -mt-1">
                 Smart Canteen Tokens
