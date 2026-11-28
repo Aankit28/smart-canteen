@@ -263,7 +263,7 @@ export function CheckoutPage() {
                     },
                     {
                       id: 'UPI' as PaymentMethod,
-                      label: 'Razorpay / UPI (Sandbox)',
+                      label: 'UPI (Sandbox)',
                       sub: 'UPI-ready payment adapter (simulated in dev mode)',
                       icon: Smartphone,
                     },
