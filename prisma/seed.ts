@@ -163,6 +163,7 @@ async function main() {
 
   // 3. Categories
   const categoryDefs = [
+    { name: "Today's Special", slug: 'todays-special', sortOrder: 0 },
     { name: 'Breakfast', slug: 'breakfast', sortOrder: 1 },
     { name: 'Lunch', slug: 'lunch', sortOrder: 2 },
     { name: 'Snacks', slug: 'snacks', sortOrder: 3 },
@@ -484,6 +485,30 @@ async function main() {
       tags: ['Indo-Chinese'],
       description: 'Wok-tossed noodles with crisp veggies and house Schezwan glaze.',
       imageUrl: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=600&q=80',
+    },
+    {
+      name: 'Special Paneer Lazeez Bowl',
+      slug: 'special-paneer-lazeez-bowl',
+      cat: 'todays-special',
+      price: 130,
+      prepTimeMins: 9,
+      isVeg: true,
+      isAvailable: true,
+      tags: ["Today's Special", 'Chef Choice'],
+      description: 'Slow-cooked creamy paneer lazeez served with saffron pulao and mint chutney.',
+      imageUrl: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=600&q=80',
+    },
+    {
+      name: "Today's Special Maharaja Combo",
+      slug: 'todays-special-maharaja-combo',
+      cat: 'todays-special',
+      price: 145,
+      prepTimeMins: 10,
+      isVeg: true,
+      isAvailable: true,
+      tags: ["Today's Special", 'Limited'],
+      description: 'Chef signature mini thali with dal makhani, butter naan, jeera rice, and gulab jamun.',
+      imageUrl: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=600&q=80',
     },
   ];
 

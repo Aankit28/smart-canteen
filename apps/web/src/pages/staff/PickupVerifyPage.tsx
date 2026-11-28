@@ -42,7 +42,7 @@ export function PickupVerifyPage() {
   const { data: staffData } = useQuery<{ orders: Order[] }>({
     queryKey: ['staff-orders', 'READY'],
     queryFn: async () => (await apiClient.get('/staff/orders', { params: { status: 'READY' } })).data.data,
-    refetchInterval: 10000,
+    refetchInterval: 5000,
   });
 
   const readyOrders = staffData?.orders ?? [];

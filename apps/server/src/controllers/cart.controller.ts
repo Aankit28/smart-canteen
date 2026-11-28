@@ -120,7 +120,11 @@ export const getCart = asyncHandler(async (req: Request, res: Response) => {
     }
   }
   if (!canteenId) {
-    return sendSuccess(res, { items: [], subtotal: 0, taxAmount: 0, totalAmount: 0, availableGiftCards: [] }, 'Cart empty');
+    return sendSuccess(
+      res,
+      { items: [], subtotal: 0, sgstAmount: 0, cgstAmount: 0, taxAmount: 0, totalAmount: 0, availableGiftCards: [] },
+      'Cart empty'
+    );
   }
   const summary = await buildCartSummary(req.user!.id, canteenId, giftCode);
   return sendSuccess(res, summary, 'Cart fetched');
@@ -196,5 +200,9 @@ export const removeCartItem = asyncHandler(async (req: Request, res: Response) =
 
 export const clearCart = asyncHandler(async (req: Request, res: Response) => {
   await prisma.cart.deleteMany({ where: { userId: req.user!.id } });
-  return sendSuccess(res, { items: [], subtotal: 0, taxAmount: 0, totalAmount: 0 }, 'Cart cleared');
+  return sendSuccess(
+    res,
+    { items: [], subtotal: 0, sgstAmount: 0, cgstAmount: 0, taxAmount: 0, totalAmount: 0 },
+    'Cart cleared'
+  );
 });

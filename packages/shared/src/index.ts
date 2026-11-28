@@ -91,7 +91,9 @@ export function calculateOrderPricing(
   }
 
   const discountedSubtotal = round2(Math.max(0, cleanSubtotal - discountAmount));
-  const taxAmount = round2(discountedSubtotal * 0.05);
+  const sgstAmount = round2(discountedSubtotal * 0.025);
+  const cgstAmount = round2(discountedSubtotal * 0.025);
+  const taxAmount = round2(sgstAmount + cgstAmount);
   const totalAmount = round2(discountedSubtotal + taxAmount);
 
   return {
@@ -100,6 +102,8 @@ export function calculateOrderPricing(
     discountAmount,
     cashbackAmount,
     promoCodeApplied,
+    sgstAmount,
+    cgstAmount,
     taxAmount,
     totalAmount,
   };

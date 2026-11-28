@@ -29,7 +29,7 @@ export function StaffDashboardPage() {
   const { data, isLoading } = useQuery<StaffOrdersPayload>({
     queryKey: ['staff-orders'],
     queryFn: async () => (await apiClient.get('/staff/orders')).data.data,
-    refetchInterval: 10000,
+    refetchInterval: 5000,
   });
 
   const statusMutation = useMutation({

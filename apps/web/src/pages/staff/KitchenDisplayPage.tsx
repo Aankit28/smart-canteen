@@ -22,7 +22,7 @@ export function KitchenDisplayPage() {
   const { data: queue = [], isLoading } = useQuery<KitchenOrder[]>({
     queryKey: ['kitchen-queue'],
     queryFn: async () => (await apiClient.get('/staff/kitchen')).data.data,
-    refetchInterval: 8000,
+    refetchInterval: 5000,
   });
 
   const statusMutation = useMutation({

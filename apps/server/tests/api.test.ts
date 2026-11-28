@@ -444,7 +444,9 @@ describe('Smart Canteen API & Business Rules', () => {
     expect(first.discountAmount).toBe(30);
     expect(first.cashbackAmount).toBe(15);
     expect(first.promoCodeApplied).toBe('FIRST20');
-    expect(first.taxAmount).toBe(6); // 5% of (150 - 30 = 120)
+    expect(first.sgstAmount).toBe(3); // 2.5% of (150 - 30 = 120)
+    expect(first.cgstAmount).toBe(3); // 2.5% of (150 - 30 = 120)
+    expect(first.taxAmount).toBe(6); // 5% total (SGST + CGST)
     expect(first.totalAmount).toBe(126);
 
     const capped = calculateOrderPricing(400, true);
@@ -466,6 +468,8 @@ describe('Smart Canteen API & Business Rules', () => {
     expect(repeatDiscountGift.discountAmount).toBe(20);
     expect(repeatDiscountGift.cashbackAmount).toBe(0);
     expect(repeatDiscountGift.promoCodeApplied).toBe('GIFT-TEST1');
+    expect(repeatDiscountGift.sgstAmount).toBe(3.25);
+    expect(repeatDiscountGift.cgstAmount).toBe(3.25);
     expect(repeatDiscountGift.taxAmount).toBe(6.5);
     expect(repeatDiscountGift.totalAmount).toBe(136.5);
 

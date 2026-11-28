@@ -25,6 +25,8 @@ const EMPTY_CART: CartSummary = {
   isFirstOrder: false,
   discountAmount: 0,
   cashbackAmount: 0,
+  sgstAmount: 0,
+  cgstAmount: 0,
   taxAmount: 0,
   totalAmount: 0,
 };
@@ -120,7 +122,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const totalItemsCount = cart.items.reduce((s, i) => s + i.quantity, 0);
+  // Count unique items in the cart rather than summing per-item quantities
+  const totalItemsCount = cart.items.length;
 
   return (
     <CartContext.Provider

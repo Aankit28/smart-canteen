@@ -102,6 +102,8 @@ export interface CartSummary {
   availableGiftCards?: GiftScratchCard[];
   appliedGiftCard?: GiftScratchCard | null;
   giftCodeError?: string | null;
+  sgstAmount?: number;
+  cgstAmount?: number;
   taxAmount: number;
   totalAmount: number;
 }
@@ -137,6 +139,8 @@ export interface Order {
   discountAmount?: number;
   cashbackAmount?: number;
   promoCodeApplied?: string | null;
+  sgstAmount?: number;
+  cgstAmount?: number;
   taxAmount: number;
   totalAmount: number;
   specialInstructions?: string | null;

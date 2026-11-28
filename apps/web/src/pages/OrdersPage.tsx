@@ -17,6 +17,10 @@ export function OrdersPage() {
   const { data: orders = [], isLoading, isError, refetch } = useQuery<Order[]>({
     queryKey: ['orders'],
     queryFn: async () => (await apiClient.get('/orders/my-orders')).data.data,
+    refetchInterval: (query) =>
+      query.state.data?.some((o) => ['PLACED', 'RECEIVED', 'PREPARING', 'READY'].includes(o.status))
+        ? 5000
+        : false,
   });
 
   const handleReorder = async (order: Order) => {

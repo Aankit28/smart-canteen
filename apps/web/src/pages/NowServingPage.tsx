@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { io } from 'socket.io-client';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -9,16 +9,22 @@ import { NowServingSnapshot } from '../types';
 
 export function NowServingPage() {
   const queryClient = useQueryClient();
+  const navigate = useNavigate();
   const [liveConnected, setLiveConnected] = useState(false);
 
   const { data: snapshot } = useQuery<NowServingSnapshot>({
     queryKey: ['now-serving'],
     queryFn: async () => (await apiClient.get('/orders/now-serving/live')).data.data,
-    refetchInterval: 15000,
+    refetchInterval: 5000,
   });
 
   useEffect(() => {
-    const url = import.meta.env.VITE_SOCKET_URL || window.location.origin;
+    const explicitSocketUrl = import.meta.env.VITE_SOCKET_URL as string | undefined;
+    if (!explicitSocketUrl && window.location.hostname.endsWith('.vercel.app')) {
+      setLiveConnected(false);
+      return;
+    }
+    const url = explicitSocketUrl || window.location.origin;
     const socket = io(url, {
       auth: { display: 'now_serving' },
       transports: ['websocket', 'polling'],
@@ -60,13 +66,14 @@ export function NowServingPage() {
             />
             {liveConnected ? 'Real-Time Sync Active' : 'Polling Mode'}
           </span>
-          <Link
-            to="/"
+          <button
+            type="button"
+            onClick={() => (window.history.length > 1 ? navigate(-1) : navigate('/'))}
             className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 px-3.5 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-900"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            Home
-          </Link>
+            Back
+          </button>
         </div>
       </header>
 

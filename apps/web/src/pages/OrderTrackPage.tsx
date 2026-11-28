@@ -25,7 +25,12 @@ export function OrderTrackPage() {
     queryKey: ['order', id],
     queryFn: async () => (await apiClient.get(`/orders/${id}`)).data.data,
     enabled: Boolean(id),
-    refetchInterval: 15000, // Fallback sync alongside live Socket.IO
+    refetchInterval: (query) => {
+      const status = query.state.data?.status;
+      return !status || ['PLACED', 'RECEIVED', 'PREPARING', 'READY'].includes(status)
+        ? 5000
+        : false;
+    },
   });
 
   const cancelMutation = useMutation({
@@ -67,7 +72,7 @@ export function OrderTrackPage() {
                 </Badge>
               </div>
               <p className="text-sm text-slate-500">
-                {order.canteen?.name} • Live updates enabled
+                {order.canteen?.name} • Auto-refreshes every 5s during preparation
               </p>
             </div>
 
@@ -150,6 +155,22 @@ export function OrderTrackPage() {
                       <span>-{formatCurrency(order.discountAmount!)}</span>
                     </div>
                   )}
+                  <div className="flex justify-between text-slate-600">
+                    <span>SGST (2.5%)</span>
+                    <span>
+                      {formatCurrency(
+                        order.sgstAmount ?? Math.round((order.taxAmount / 2) * 100) / 100
+                      )}
+                    </span>
+                  </div>
+                  <div className="flex justify-between text-slate-600">
+                    <span>CGST (2.5%)</span>
+                    <span>
+                      {formatCurrency(
+                        order.cgstAmount ?? Math.round((order.taxAmount / 2) * 100) / 100
+                      )}
+                    </span>
+                  </div>
                   <div className="border-t border-slate-100 pt-2 flex justify-between font-bold text-slate-900">
                     <span>Total Paid ({order.payment?.method})</span>
                     <span>{formatCurrency(order.totalAmount)}</span>

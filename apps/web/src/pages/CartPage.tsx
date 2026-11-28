@@ -261,8 +261,20 @@ export function CartPage() {
                   </div>
                 )}
                 <div className="flex justify-between text-slate-600">
-                  <span>Taxes (5% GST)</span>
-                  <span>{formatCurrency(cart.taxAmount)}</span>
+                  <span>SGST (2.5%)</span>
+                  <span>
+                    {formatCurrency(
+                      cart.sgstAmount ?? Math.round((cart.taxAmount / 2) * 100) / 100
+                    )}
+                  </span>
+                </div>
+                <div className="flex justify-between text-slate-600">
+                  <span>CGST (2.5%)</span>
+                  <span>
+                    {formatCurrency(
+                      cart.cgstAmount ?? Math.round((cart.taxAmount / 2) * 100) / 100
+                    )}
+                  </span>
                 </div>
                 <div className="flex justify-between text-base font-extrabold text-slate-900 border-t border-slate-100 pt-2">
                   <span>Total Payable</span>
