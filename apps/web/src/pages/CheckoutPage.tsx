@@ -173,7 +173,7 @@ export function CheckoutPage() {
             {paymentMethod === 'UPI' ? (
               <div className="rounded-2xl border border-slate-200 bg-slate-950 p-4 text-center space-y-3">
                 <img
-                  src="/images/upi-qr.jpg"
+                  src="/images/upi-qr.jpg?v=2"
                   alt="PhonePe UPI QR Code - ANKIT KUMAR"
                   className="mx-auto max-h-80 w-auto rounded-xl object-contain"
                 />
@@ -312,22 +312,6 @@ export function CheckoutPage() {
                     );
                   })}
                 </div>
-
-                {paymentMethod === 'UPI' && (
-                  <div className="rounded-2xl border border-brand-200 bg-slate-950 p-4 text-center space-y-2.5">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-purple-300">
-                      Scan &amp; Pay via PhonePe / UPI
-                    </p>
-                    <img
-                      src="/images/upi-qr.jpg"
-                      alt="PhonePe UPI QR Code - ANKIT KUMAR"
-                      className="mx-auto max-h-72 w-auto rounded-xl object-contain"
-                    />
-                    <p className="text-xs text-slate-300">
-                      Payable: <span className="font-bold text-white">{formatCurrency(cart.totalAmount)}</span> — Scan this QR code with PhonePe or any UPI app, then click <span className="font-semibold text-white">Place Order &amp; Pay</span>.
-                    </p>
-                  </div>
-                )}
 
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1">
