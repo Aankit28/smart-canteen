@@ -159,7 +159,9 @@ export function CheckoutPage() {
           <Card className="p-6 sm:p-8 max-w-lg mx-auto space-y-5 border-2 border-brand-200">
             <div className="flex items-center justify-between">
               <div>
-                <Badge variant="brand">HACKATHON PAYMENT SIMULATION</Badge>
+                <Badge variant="brand">
+                  {paymentMethod === 'UPI' ? 'UPI QR PAYMENT' : 'HACKATHON PAYMENT SIMULATION'}
+                </Badge>
                 <h2 className="mt-2 text-xl font-extrabold text-slate-900">
                   Complete Payment for {simStep.orderNumber}
                 </h2>
@@ -168,10 +170,23 @@ export function CheckoutPage() {
                 {formatCurrency(simStep.amount)}
               </p>
             </div>
-            <p className="text-xs text-slate-600 bg-slate-50 rounded-xl p-3 border border-slate-200">
-              This is a simulated payment gateway for demonstration. Verification uses
-              server-side HMAC signatures — never client trust alone. No card details are stored.
-            </p>
+            {paymentMethod === 'UPI' ? (
+              <div className="rounded-2xl border border-slate-200 bg-slate-950 p-4 text-center space-y-3">
+                <img
+                  src="/images/upi-qr.jpg"
+                  alt="PhonePe UPI QR Code - ANKIT KUMAR"
+                  className="mx-auto max-h-80 w-auto rounded-xl object-contain"
+                />
+                <p className="text-xs text-slate-300">
+                  Scan &amp; pay <span className="font-bold text-white">{formatCurrency(simStep.amount)}</span> using PhonePe / any UPI app, then click Confirm Payment below.
+                </p>
+              </div>
+            ) : (
+              <p className="text-xs text-slate-600 bg-slate-50 rounded-xl p-3 border border-slate-200">
+                This is a simulated payment gateway for demonstration. Verification uses
+                server-side HMAC signatures — never client trust alone. No card details are stored.
+              </p>
+            )}
             <div className="flex flex-col sm:flex-row gap-3">
               <Button
                 className="flex-1"
@@ -180,7 +195,9 @@ export function CheckoutPage() {
                 onClick={() => void handleVerifyPayment(false)}
               >
                 <CheckCircle2 className="h-4 w-4" />
-                Pay {formatCurrency(simStep.amount)} (Simulate Success)
+                {paymentMethod === 'UPI'
+                  ? `Confirm UPI Payment (${formatCurrency(simStep.amount)})`
+                  : `Pay ${formatCurrency(simStep.amount)} (Simulate Success)`}
               </Button>
               <Button
                 variant="outline"
@@ -295,6 +312,22 @@ export function CheckoutPage() {
                     );
                   })}
                 </div>
+
+                {paymentMethod === 'UPI' && (
+                  <div className="rounded-2xl border border-brand-200 bg-slate-950 p-4 text-center space-y-2.5">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-purple-300">
+                      Scan &amp; Pay via PhonePe / UPI
+                    </p>
+                    <img
+                      src="/images/upi-qr.jpg"
+                      alt="PhonePe UPI QR Code - ANKIT KUMAR"
+                      className="mx-auto max-h-72 w-auto rounded-xl object-contain"
+                    />
+                    <p className="text-xs text-slate-300">
+                      Payable: <span className="font-bold text-white">{formatCurrency(cart.totalAmount)}</span> — Scan this QR code with PhonePe or any UPI app, then click <span className="font-semibold text-white">Place Order &amp; Pay</span>.
+                    </p>
+                  </div>
+                )}
 
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1">
